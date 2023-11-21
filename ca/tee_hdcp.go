@@ -49,9 +49,9 @@ func tee_hdcp_DefaultsFactory() (android.Module) {
 
         if (tdk_ver == "TDK24") || (tdk_ver == "TDK38") {
             fmt.Println("tee_hdcp for", tdk_ver)
-            p.Arch.Arm.Srcs = []string{"v2.4.4/bin/tee_hdcp"}
-            p.Arch.Arm64.Srcs = []string{"v2.4.4/bin64/tee_hdcp"}
-            p.Init_rc = []string{"v2.4.4/tee_hdcp.rc"}
+            p.Arch.Arm.Srcs = []string{"v3.8.0/bin/tee_hdcp"}
+            p.Arch.Arm64.Srcs = []string{"v3.8.0/bin64/tee_hdcp"}
+            p.Init_rc = []string{"v3.8.0/tee_hdcp.rc"}
         } else if (tdk_ver == "TDK318") {
             fmt.Println("tee_hdcp for", tdk_ver)
             p.Arch.Arm.Srcs = []string{"v3.18.0/bin/tee_hdcp"}
