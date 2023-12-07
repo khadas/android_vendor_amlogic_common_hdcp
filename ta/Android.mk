@@ -2,7 +2,7 @@ LOCAL_PATH := $(call my-dir)
 TA_UUID := ff2a4bea-ef6d-11e6-89cc-d4ae52a7b3b3
 TA_SUFFIX := .ta
 
-ifneq ($(PLATFORM_TDK_VERSION), 24)
+ifneq ($(filter $(PLATFORM_TDK_VERSION),38 318),)
 	ifeq ($(BOARD_AML_SOC_TYPE),)
 		LOCAL_TA := v3/signed/$(TA_UUID)$(TA_SUFFIX)
 	else
