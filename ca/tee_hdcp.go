@@ -8,7 +8,6 @@ import (
 )
 
 func init() {
-    fmt.Println("init: tee_hdcp")
     android.RegisterModuleType("tee_hdcp_go_defaults", tee_hdcp_DefaultsFactory)
 }
 
@@ -47,13 +46,16 @@ func tee_hdcp_DefaultsFactory() (android.Module) {
             fmt.Println("No tee_hdcp for boreal")
         }
 
+        // Use TDK38 as default
+        if tdk_ver == "" {
+            tdk_ver = "TDK38"
+        }
+
         if (tdk_ver == "TDK24") || (tdk_ver == "TDK38") {
-            fmt.Println("tee_hdcp for", tdk_ver)
             p.Arch.Arm.Srcs = []string{"v3.8.0/bin/tee_hdcp"}
             p.Arch.Arm64.Srcs = []string{"v3.8.0/bin64/tee_hdcp"}
             p.Init_rc = []string{"v3.8.0/tee_hdcp.rc"}
         } else if (tdk_ver == "TDK318") {
-            fmt.Println("tee_hdcp for", tdk_ver)
             p.Arch.Arm.Srcs = []string{"v3.18.0/bin/tee_hdcp"}
             p.Arch.Arm64.Srcs = []string{"v3.18.0/bin64/tee_hdcp"}
             p.Init_rc = []string{"v3.18.0/tee_hdcp.rc"}
