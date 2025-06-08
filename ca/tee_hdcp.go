@@ -1,7 +1,6 @@
 package droidlogic_hdcp
 
 import (
-    "fmt"
     "android/soong/android"
     "android/soong/cc"
     "github.com/google/blueprint/proptools"
@@ -40,10 +39,8 @@ func tee_hdcp_DefaultsFactory() (android.Module) {
 
         if (ctx.Config().DeviceName() == "sabrina") {
             p.Enabled = proptools.BoolPtr(false)
-            fmt.Println("No tee_hdcp for sabrina")
         } else if (ctx.Config().DeviceName() == "boreal") {
             p.Enabled = proptools.BoolPtr(false)
-            fmt.Println("No tee_hdcp for boreal")
         }
 
         // Use TDK38 as default
@@ -64,7 +61,6 @@ func tee_hdcp_DefaultsFactory() (android.Module) {
             p.Arch.Arm64.Srcs = []string{"v4.4.0/bin64/tee_hdcp"}
             p.Init_rc = []string{"v4.4.0/tee_hdcp.rc"}
         } else {
-            fmt.Println("No tee_hdcp for unknown TDK version")
             p.Enabled = proptools.BoolPtr(false)
         }
 
